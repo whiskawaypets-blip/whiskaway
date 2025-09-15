@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 WhiskAway Pets is a Next.js application that provides country-specific pet relocation checklists and concierge services. The app uses a simple three-page flow: Intake → Pricing → Checkout with Stripe integration.
 
 ## Development Commands
-```bash
+\`\`\`bash
 # Start development server
 npm run dev
 
@@ -18,7 +18,7 @@ npm start
 
 # Run ESLint
 npm run lint
-```
+\`\`\`
 
 ## Architecture & Tech Stack
 - **Framework**: Next.js 15 with App Router

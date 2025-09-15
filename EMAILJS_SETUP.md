@@ -7,22 +7,35 @@ This document explains how to set up EmailJS for the WhiskAway Pets intake form 
 1. Go to [EmailJS.com](https://www.emailjs.com/) and create an account
 2. Create a new email service (Gmail, Outlook, etc.)
 3. Create two email templates (see templates below)
-4. Get your Service ID, Template IDs, and Public Key
+4. Get your Service ID, Template IDs, Public Key, and Private Key
 
 ## 2. Environment Variables
 
-Update your `.env.local` file with the following EmailJS configuration:
+**IMPORTANT: EmailJS has been moved to server-side for security. Update your environment variables accordingly.**
 
-```env
-# EmailJS Configuration
-NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id_here
-NEXT_PUBLIC_EMAILJS_TEMPLATE_CUSTOMER=your_customer_template_id_here  
-NEXT_PUBLIC_EMAILJS_TEMPLATE_OWNER=your_owner_template_id_here
-NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key_here
+Add the following EmailJS configuration to your Vercel Project Settings (Environment Variables):
+
+\`\`\`env
+# EmailJS Configuration (Server-side)
+EMAILJS_SERVICE_ID=your_service_id_here
+EMAILJS_TEMPLATE_CUSTOMER=your_customer_template_id_here  
+EMAILJS_TEMPLATE_OWNER=your_owner_template_id_here
+EMAILJS_PUBLIC_KEY=your_public_key_here
+EMAILJS_PRIVATE_KEY=your_private_key_here
 EMAILJS_OWNER_EMAIL=whiskawaypets@gmail.com
-```
+\`\`\`
 
-## 3. Email Templates
+**Note:** The environment variables no longer use the `NEXT_PUBLIC_` prefix since they are now server-side only for security.
+
+## 3. Required Dependencies
+
+Make sure you have the EmailJS Node.js package installed:
+
+\`\`\`bash
+npm install @emailjs/nodejs
+\`\`\`
+
+## 4. Email Templates
 
 ### Customer Confirmation Template
 
@@ -31,7 +44,7 @@ EMAILJS_OWNER_EMAIL=whiskawaypets@gmail.com
 **Subject:** `Your WhiskAway Pets Intake Form - Confirmation`
 
 **Body:**
-```html
+\`\`\`html
 <!DOCTYPE html>
 <html>
 <head>
@@ -82,7 +95,7 @@ EMAILJS_OWNER_EMAIL=whiskawaypets@gmail.com
     </div>
 </body>
 </html>
-```
+\`\`\`
 
 ### Owner Notification Template
 
@@ -91,7 +104,7 @@ EMAILJS_OWNER_EMAIL=whiskawaypets@gmail.com
 **Subject:** `New Intake Form Submission - {{customer_name}}`
 
 **Body:**
-```html
+\`\`\`html
 <!DOCTYPE html>
 <html>
 <head>
@@ -147,9 +160,9 @@ EMAILJS_OWNER_EMAIL=whiskawaypets@gmail.com
     </div>
 </body>
 </html>
-```
+\`\`\`
 
-## 4. Template Variables
+## 5. Template Variables
 
 The following variables are available in your EmailJS templates:
 
@@ -181,21 +194,21 @@ The following variables are available in your EmailJS templates:
 - `{{additional_info}}` - Additional notes
 - `{{submission_date}}` - Form submission timestamp
 
-## 5. Testing
+## 6. Testing
 
 1. Update your environment variables with the actual EmailJS credentials
 2. Fill out the intake form on your local development server
 3. Check both the customer email and owner email for successful delivery
 4. Monitor the browser console for any EmailJS errors
 
-## 6. Production Deployment
+## 7. Production Deployment
 
 When deploying to production (Vercel, Netlify, etc.), make sure to:
 1. Add all EmailJS environment variables to your hosting platform
 2. Update the `EMAILJS_OWNER_EMAIL` to the correct production email
 3. Test the form submission in production
 
-## 7. Error Handling
+## 8. Error Handling
 
 The implementation includes error handling:
 - Emails are sent asynchronously after form submission
